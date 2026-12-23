@@ -1,0 +1,61 @@
+sku,product_name,brand,case_size,mrp,distributor_price,gst_rate,qty_scheme_eligible
+SKU-001,Tomato Ketchup 500 g,Sunshine,24,134.00,98.00,5,false
+SKU-002,Mango Pickle 300 g,Sunshine,24,124.00,85.00,12,false
+SKU-003,Instant Noodles 70 g,Sunshine,48,19.00,13.00,12,false
+SKU-004,Pasta 500 g,Sunshine,24,105.00,72.00,12,false
+SKU-005,Corn Flakes 475 g,Sunshine,12,253.00,165.00,18,true
+SKU-006,Vermicelli 400 g,Sunshine,24,52.00,38.00,5,false
+SKU-007,Soup Mix 50 g,Sunshine,48,26.00,18.00,12,true
+SKU-008,Jam 500 g,Sunshine,12,204.00,140.00,12,true
+SKU-009,Oats 1 kg,Sunshine,12,239.00,175.00,5,false
+SKU-010,Baking Powder 100 g,Sunshine,48,46.00,30.00,18,false
+SKU-011,Detergent Powder 1 kg,Nirmal,12,161.00,105.00,18,false
+SKU-012,Detergent Bar 250 g,Nirmal,48,34.00,22.00,18,false
+SKU-013,Dishwash Bar 200 g,Nirmal,48,28.00,18.00,18,false
+SKU-014,Dishwash Liquid 500 ml,Nirmal,24,141.00,92.00,18,false
+SKU-015,Floor Cleaner 1 l,Nirmal,12,253.00,165.00,18,true
+SKU-016,Toilet Cleaner 500 ml,Nirmal,24,126.00,82.00,18,false
+SKU-017,Liquid Detergent 1 l,Nirmal,12,291.00,190.00,18,false
+SKU-018,Phenyl 1 l,Nirmal,12,107.00,70.00,18,false
+SKU-019,Glass Cleaner 500 ml,Nirmal,24,135.00,88.00,18,false
+SKU-020,Scrub Pad 3 pc,Nirmal,48,40.00,26.00,18,false
+SKU-021,Ghee 1 l,Amrut,12,815.00,560.00,12,false
+SKU-022,Ghee 500 ml,Amrut,24,422.00,290.00,12,false
+SKU-023,Milk Powder 500 g,Amrut,24,328.00,240.00,5,false
+SKU-024,Butter 500 g,Amrut,12,371.00,255.00,12,false
+SKU-025,Paneer 200 g,Amrut,24,112.00,82.00,5,false
+SKU-026,Flavoured Milk 180 ml,Amrut,30,32.00,22.00,12,false
+SKU-027,Cheese Slices 200 g,Amrut,24,186.00,128.00,12,false
+SKU-028,Condensed Milk 400 g,Amrut,24,172.00,118.00,12,false
+SKU-029,Curd 400 g,Amrut,24,44.00,32.00,5,false
+SKU-030,Lassi 200 ml,Amrut,30,26.00,18.00,12,false
+SKU-031,Sona Masoori Rice 25 kg,Kaveri,1,1897.00,1390.00,5,false
+SKU-032,Toor Dal 1 kg,Kaveri,10,207.00,152.00,5,false
+SKU-033,Atta 10 kg,Kaveri,1,607.00,445.00,5,false
+SKU-034,Sugar 5 kg,Kaveri,4,303.00,222.00,5,false
+SKU-035,Sunflower Oil 1 l,Kaveri,12,188.00,138.00,5,false
+SKU-036,Groundnut Oil 1 l,Kaveri,12,248.00,182.00,5,true
+SKU-037,Rava 1 kg,Kaveri,10,66.00,48.00,5,true
+SKU-038,Besan 500 g,Kaveri,20,79.00,58.00,5,false
+SKU-039,Salt 1 kg,Kaveri,25,29.00,21.00,5,true
+SKU-040,Poha 1 kg,Kaveri,10,85.00,62.00,5,true
+SKU-041,Bathing Soap 4x100 g,Sparkle,24,196.00,128.00,18,false
+SKU-042,Shampoo 340 ml,Sparkle,12,407.00,265.00,18,true
+SKU-043,Toothpaste 150 g,Sparkle,36,141.00,92.00,18,false
+SKU-044,Hair Oil 500 ml,Sparkle,12,314.00,205.00,18,false
+SKU-045,Talc 400 g,Sparkle,24,268.00,175.00,18,false
+SKU-046,Hand Wash 750 ml,Sparkle,12,222.00,145.00,18,false
+SKU-047,Face Wash 100 g,Sparkle,36,207.00,135.00,18,true
+SKU-048,Body Lotion 400 ml,Sparkle,12,399.00,260.00,18,false
+SKU-049,Toothbrush 4 pk,Sparkle,24,150.00,98.00,18,false
+SKU-050,Shaving Cream 70 g,Sparkle,36,95.00,62.00,18,false
+SKU-051,Potato Chips 52 g,Crunchy,60,25.00,17.00,12,true
+SKU-052,Namkeen 400 g,Crunchy,24,128.00,88.00,12,false
+SKU-053,Cream Biscuits 300 g,Crunchy,24,71.00,46.00,18,false
+SKU-054,Glucose Biscuits 800 g,Crunchy,12,141.00,92.00,18,false
+SKU-055,Banana Chips 200 g,Crunchy,30,84.00,58.00,12,false
+SKU-056,Peanut Chikki 100 g,Crunchy,48,32.00,21.00,18,false
+SKU-057,Rusk 300 g,Crunchy,24,57.00,42.00,5,false
+SKU-058,Murukku 200 g,Crunchy,30,70.00,48.00,12,true
+SKU-059,Wafers 75 g,Crunchy,60,26.00,18.00,12,false
+SKU-060,Cookies 150 g,Crunchy,36,58.00,38.00,18,false

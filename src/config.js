@@ -1,0 +1,33 @@
+export const DEFAULT_CONFIG = Object.freeze({
+  classDiscounts: Object.freeze({
+    A: '2',
+    B: '1',
+    C: '0',
+  }),
+  classExtraCreditDays: Object.freeze({
+    A: 7,
+    B: 0,
+    C: 0,
+  }),
+  classPriority: Object.freeze({
+    A: 0,
+    B: 1,
+    C: 2,
+  }),
+  reminder1MaxDays: 7,
+  reminder2MaxDays: 15,
+  creditHoldMaxDays: 30,
+  interestGraceDays: 5,
+  interestAnnualPct: '18',
+  interestYearDays: 365,
+  earlySettlementDays: 7,
+  earlySettlementPct: '1',
+  bounceChargePaise: 50000n,
+  returnWindowDays: 15,
+  legalNoticeHalveDays: 90,
+  partialAllocFullCasesOnly: false,
+  allowStackingQtyAndValue: true,
+  creditLimitCheckUsesPendingReleased: true,
+  managerApprovalOverridesCreditLimit: false,
+  comboDiscountGstRate: 0,
+});

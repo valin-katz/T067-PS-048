@@ -1,0 +1,15 @@
+{
+  "name": "ps-048-distributor-engine",
+  "version": "1.0.0",
+  "description": "B2B Distributor Order, Scheme and Credit Limit Engine with Dunning (PS-048, Team T067)",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js",
+    "serve": "node src/server.js",
+    "test": "node --test tests/engine.test.js",
+    "run:sample": "node src/cli.js --input sample-data/T067-PS-048-sample-data --output outputs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

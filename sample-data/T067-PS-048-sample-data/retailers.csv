@@ -1,0 +1,21 @@
+retailer_id,retailer_name,class,credit_limit,credit_days,gstin,city,mobile
+RET-001,Sri Mart Jayanagar,A,400000.00,21,29CDJCD7075G7Z8,Bengaluru (Jayanagar),9556815188
+RET-002,Balaji Stores Malleswaram,A,400000.00,21,29WLLCO6169R8Z3,Bengaluru (Malleswaram),9689768469
+RET-003,Om Kirana Basavanagudi,A,400000.00,21,29BWQCV1967E8Z7,Bengaluru (Basavanagudi),9177848648
+RET-004,Ganesh Supermarket Indiranagar,A,500000.00,21,29JIACB2978P6Z6,Bengaluru (Indiranagar),9477876804
+RET-005,Balaji General Stores Rajajinagar,A,400000.00,21,29FNXCP1475D4ZD,Bengaluru (Rajajinagar),9270107981
+RET-006,Sri Kirana Yelahanka,B,150000.00,14,29RIVCY5205V8Z4,Bengaluru (Yelahanka),9837929841
+RET-007,Balaji Mart Whitefield,B,250000.00,14,29NMZCE8360D7Z2,Bengaluru (Whitefield),9055008754
+RET-008,Royal Mart BTM Layout,B,200000.00,21,29TZFCE9836T6ZE,Bengaluru (BTM Layout),9931860320
+RET-009,Lakshmi General Stores Banashankari,B,250000.00,21,29WVACE8382F3ZC,Bengaluru (Banashankari),9468616425
+RET-010,Ganesh Provision Stores Hebbal,B,200000.00,21,29OFKCQ7718Z9Z8,Bengaluru (Hebbal),9133017568
+RET-011,Om Provision Stores Vijayanagar,B,150000.00,21,29RVSCZ8319W5ZH,Bengaluru (Vijayanagar),9939494821
+RET-012,New Traders Koramangala,B,150000.00,14,29BYLCX2185I2Z9,Bengaluru (Koramangala),9524410646
+RET-013,Sri Provision Stores RT Nagar,B,150000.00,14,29DDVCR9557T1ZC,Bengaluru (RT Nagar),9593976158
+RET-014,Annapoorna Stores JP Nagar,C,75000.00,0,29XWNCA4541J7ZA,Bengaluru (JP Nagar),9908538012
+RET-015,Om Mart Marathahalli,C,50000.00,0,29LTUCU4069E6ZD,Bengaluru (Marathahalli),9663632280
+RET-016,Om Supermarket Kengeri,C,75000.00,0,29AAICR7645E2Z5,Bengaluru (Kengeri),9808458500
+RET-017,Lakshmi Traders Hosakote,C,75000.00,0,29QEXCM5384K4ZB,Bengaluru (Hosakote),9577879432
+RET-018,Sri Provision Stores Electronic City,C,50000.00,0,29QWNCZ0214L9Z8,Bengaluru (Electronic City),9210839490
+RET-019,New Supermarket Peenya,C,50000.00,0,29XMKCR4409V4Z5,Bengaluru (Peenya),9448452630
+RET-020,Annapoorna Kirana Mahadevapura,C,75000.00,0,29YYRCF8025R3Z5,Bengaluru (Mahadevapura),9018051543

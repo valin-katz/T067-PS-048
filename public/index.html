@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PS-048 · Corporate Distributor ERP (T067)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=erp5" />
+</head>
+<body>
+  <header class="shell-bar">
+    <div class="shell-left">
+      <button class="nav-toggle" id="btn-nav-toggle" type="button" aria-label="Toggle left menu" title="Toggle navigation menu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.25h12v1.5H2v-1.5zm0 4h12v1.5H2v-1.5zm0 4h12v1.5H2v-1.5z"/></svg>
+      </button>
+      <div class="brand-lockup">
+        <span class="edition-mark">PS-048</span>
+        <span class="wordmark">Distributor ERP</span>
+        <span class="env-badge" title="Active dataset environment">SAMPLE</span>
+      </div>
+    </div>
+
+    <div class="shell-right">
+      <label class="shell-search" aria-label="Global search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 1.6a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4zm0 1.4a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zm4.5 7.3l3.1 3.1-1 1-3.1-3.1 1-1z"/></svg>
+        <input id="global-search" type="search" placeholder="Search orders, invoices, SKUs…" />
+        <kbd>/</kbd>
+      </label>
+      <span class="shell-period" id="masthead-dataset">T067 · Sep 15 – Oct 29</span>
+    </div>
+  </header>
+
+  <div class="erp-frame" id="erp-frame">
+    <aside class="side-nav" id="side-nav" aria-label="ERP navigation">
+      <nav class="side-groups">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <button class="side-link active" data-view="overview">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2V2zm7 0h5v3H9V2zM9 7h5v7H9V7zM2 9h5v5H2V9z"/></svg>
+            <span class="lbl">Executive Summary</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Order-to-Cash</div>
+          <button class="side-link" data-view="orders">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v1.5H2V3zm0 4h12v1.5H2V7zm0 4h8v1.5H2V11z"/></svg>
+            <span class="lbl">Order Register</span>
+            <span class="cnt" id="nc-orders"></span>
+          </button>
+          <button class="side-link" data-view="dispatch">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h9v7H1V3zm9 2h3l2 2.5V10h-5V5zM4 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+            <span class="lbl">Dispatch Queue</span>
+            <span class="cnt" id="nc-dispatch"></span>
+          </button>
+          <button class="side-link" data-view="invoices">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h10v14l-2-1.5L9 15l-1-1-1 1-2-1.5L3 15V1zm2 3v1.5h6V4H5zm0 3v1.5h6V7H5zm0 3v1.5h4V10H5z"/></svg>
+            <span class="lbl">Invoices &amp; Notes</span>
+            <span class="cnt" id="nc-invoices"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Finance &amp; Credit</div>
+          <button class="side-link" data-view="retailers">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6l1-4h10l1 4H2zm1 1.5h10V14H3V7.5zm3 2v3h4v-3H6z"/></svg>
+            <span class="lbl">Retailer Accounts</span>
+            <span class="cnt" id="nc-retailers"></span>
+          </button>
+          <button class="side-link" data-view="collections">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13v-9zm1.5 1.5v6h10V5H3zm5 1a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+            <span class="lbl">Collections Ledger</span>
+            <span class="cnt" id="nc-collections"></span>
+          </button>
+          <button class="side-link" data-view="statements">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2V2zm1.5 1.5v9h9v-9h-9zM5 6h6v1H5V6zm0 2.5h6v1H5v-1zM5 11h4v1H5v-1z"/></svg>
+            <span class="lbl">Statements &amp; Dunning</span>
+            <span class="cnt" id="nc-statements"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Inventory</div>
+          <button class="side-link" data-view="inventory">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L1 4.5v7L8 15l7-3.5v-7L8 1zm0 1.7l5 2.5-5 2.5-5-2.5L8 2.7zM2.5 6.4L7.25 8.8v4.5L2.5 10.9V6.4zm11 0v4.5l-4.75 2.4V8.8l4.75-2.4z"/></svg>
+            <span class="lbl">Stock Ledger</span>
+            <span class="cnt" id="nc-inventory"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Governance</div>
+          <button class="side-link" data-view="edgecases">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 11.2L3.3 8l1-1 2.2 2.2L11.7 4l1 1-6.2 6.2z"/></svg>
+            <span class="lbl">Verification Matrix</span>
+            <span class="cnt" id="nc-ec"></span>
+          </button>
+          <button class="side-link" data-view="audit">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l6.5 12h-13L8 1zm-.75 4.5v3.5h1.5V5.5h-1.5zm0 5v1.5h1.5v-1.5h-1.5z"/></svg>
+            <span class="lbl">Exceptions &amp; Audit</span>
+            <span class="cnt" id="nc-exceptions"></span>
+          </button>
+          <button class="side-link" data-view="config">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2.1a5 5 0 0 1 1.6.66l1.48-1.48 1.42 1.42-1.48 1.48c.28.5.5 1.04.66 1.6H15v2h-2.1a5 5 0 0 1-.66 1.6l1.48 1.48-1.42 1.42-1.48-1.48c-.5.28-1.04.5-1.6.66V15H7v-2.1a5 5 0 0 1-1.6-.66l-1.48 1.48-1.42-1.42 1.48-1.48A5 5 0 0 1 3.3 9H1V7h2.1a5 5 0 0 1 .66-1.6L2.28 3.92 3.7 2.5l1.48 1.48c.5-.28 1.04-.5 1.6-.66V1h.22zM8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+            <span class="lbl">Rule Configuration</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="side-footer">
+        <div class="sf-title">Team T067 · BigInt Paise</div>
+        <div class="sf-sub">Exact round-half-up engine</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <div class="command-bar">
+        <div class="cmd-crumb" id="cmd-breadcrumb">
+          <span class="crumb-mod">Overview</span>
+          <span class="crumb-sep">/</span>
+          <strong>Executive Summary</strong>
+        </div>
+
+        <div class="cmd-actions" role="toolbar" aria-label="View actions">
+          <a class="cmd-btn" id="cmd-view-csv" href="/api/download/order_status.csv" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75 2v6.69l2.22-2.22 1.06 1.06L8 11.56 3.97 7.53l1.06-1.06 2.22 2.22V2h1.5zM2.5 12.5h11V14h-11v-1.5z"/></svg>
+            <span id="cmd-view-csv-label">Download CSV</span>
+          </a>
+          <span class="cmd-sep" id="cmd-csv-sep" hidden aria-hidden="true"></span>
+          <button class="cmd-btn" id="btn-density" type="button" title="Toggle row density (shortcut: d)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v1.5H2V3zm0 4.25h12v1.5H2v-1.5zm0 4.25h12V13H2v-1.5z"/></svg>
+            <span>Density: <strong id="density-label">Normal</strong></span>
+          </button>
+          <button class="cmd-btn" id="btn-reset" type="button" title="Restore defaults and reload input pack">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5A5.5 5.5 0 1 1 2.74 9.6l1.43-.45A4 4 0 1 0 8 4c-1.15 0-2.18.48-2.91 1.25L7 7H2.5V2.5l1.53 1.53A5.48 5.48 0 0 1 8 2.5z"/></svg>
+            <span>Reset</span>
+          </button>
+          <span class="cmd-sep" aria-hidden="true"></span>
+          <button class="cmd-btn cmd-primary" id="btn-export" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75 1.5v6.44l1.97-1.97 1.06 1.06L8 10.81 4.22 7.03l1.06-1.06 1.97 1.97V1.5h1.5zM2 11.5h1.5V13h9v-1.5H14V14.5H2v-3z"/></svg>
+            <span>Export All CSVs</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="status-banner" class="notice" hidden>
+        <span id="status-banner-text"></span>
+        <button class="notice-close" id="status-banner-close" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <main class="sheet">
+        <section class="view active" id="view-overview">
+          <div class="lead-band">
+            <div class="lead-primary">
+              <div class="kicker">Net invoiced value, inclusive of GST</div>
+              <div class="hero-figure" id="hero-net">₹0.00</div>
+              <p class="lead-caption" id="lead-caption">Loading run totals…</p>
+            </div>
+
+            <dl class="lead-stack" id="lead-stack"></dl>
+          </div>
+
+          <div class="cols-asymmetric">
+            <div class="col-main">
+              <div class="section">
+                <div class="section-head">
+                  <h2>Reconciliation statement</h2>
+                  <span class="section-note">INR · exact BigInt paise · round-half-up</span>
+                </div>
+                <table class="sheet-table" id="fin-table">
+                  <thead>
+                    <tr>
+                      <th>Line item</th>
+                      <th class="r">Lines</th>
+                      <th class="r">Amount (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <h2>Planted scenario verification</h2>
+                  <div class="section-head-right">
+                    <span class="section-note" id="ec-chip-summary">—</span>
+                    <button class="link-inline" data-goto="edgecases">Full log →</button>
+                  </div>
+                </div>
+                <table class="sheet-table" id="ec-mini-table">
+                  <thead>
+                    <tr>
+                      <th style="width:74px">ID</th>
+                      <th style="width:165px">Record</th>
+                      <th>Check</th>
+                      <th style="width:82px">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-side">
+              <div class="section">
+                <div class="section-head">
+                  <h2>Blocked orders by rule</h2>
+                  <button class="link-inline" data-goto="orders" data-filter="BLOCKED">Inspect →</button>
+                </div>
+                <table class="sheet-table" id="blocked-table">
+                  <thead>
+                    <tr>
+                      <th>Rule</th>
+                      <th class="r">Orders</th>
+                      <th class="r">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <h2>Aging &amp; dunning exposure</h2>
+                  <button class="link-inline" data-goto="statements">Statements →</button>
+                </div>
+                <table class="sheet-table" id="aging-table">
+                  <thead>
+                    <tr>
+                      <th>Bucket</th>
+                      <th>Days</th>
+                      <th class="r">Open (₹)</th>
+                      <th style="width:72px"></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <div class="section">
+                <div class="section-head">
+                  <h2>Accounts requiring attention</h2>
+                  <button class="link-inline" data-goto="retailers">All 20 →</button>
+                </div>
+                <table class="sheet-table" id="attention-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th>Condition</th>
+                      <th class="r">Balance (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-orders">
+          <div class="view-head">
+            <div>
+              <h1>Order register</h1>
+              <p class="view-sub">Every order line emitted by <code>ORDER</code> and <code>RUN_DISPATCH</code>. Click any row to trace credit checks and split invoices.</p>
+            </div>
+            <div class="view-tools">
+              <select id="ord-status-filter" class="ctl-select" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="RELEASED">Released</option>
+                <option value="BLOCKED">Blocked</option>
+                <option value="BACKORDER">Backorder</option>
+              </select>
+              <select id="ord-reason-filter" class="ctl-select" aria-label="Filter by reason">
+                <option value="">All reasons</option>
+              </select>
+              <button class="btn-outline" id="ord-clear-btn" type="button">Clear filters</button>
+            </div>
+          </div>
+          <div class="count-line" id="ord-count">0 rows</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-orders"><thead></thead><tbody></tbody></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-dispatch">
+          <div class="view-head">
+            <div>
+              <h1>Dispatch queue</h1>
+              <p class="view-sub">Stock allocated strictly by retailer class (A, B, C), order timestamp, order ID, and line number.</p>
+            </div>
+            <div class="view-tools">
+              <select id="dsp-class-filter" class="ctl-select">
+                <option value="">All classes</option>
+                <option value="A">Class A</option>
+                <option value="B">Class B</option>
+                <option value="C">Class C</option>
+              </select>
+              <select id="dsp-date-filter" class="ctl-select"><option value="">All dates</option></select>
+            </div>
+          </div>
+          <div class="count-line" id="dsp-count">0 lines</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-dispatch"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-invoices">
+          <div class="view-head">
+            <div>
+              <h1>Invoices &amp; credit notes</h1>
+              <p class="view-sub">Posted sale lines, zero-taxable free goods (GST on distributor price), combo discounts, and return credit notes.</p>
+            </div>
+            <div class="view-tools">
+              <select id="inv-type-filter" class="ctl-select">
+                <option value="">All types</option>
+                <option value="SALE">Sale</option>
+                <option value="FREE_GOODS">Free goods</option>
+                <option value="COMBO_DISCOUNT">Combo discount</option>
+                <option value="CREDIT_NOTE">Credit note</option>
+              </select>
+              <select id="inv-gst-filter" class="ctl-select">
+                <option value="">All GST rates</option>
+                <option value="0">0%</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18">18%</option>
+              </select>
+            </div>
+          </div>
+          <div class="count-line" id="inv-count">0 lines</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-invoices"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-collections">
+          <div class="view-head">
+            <div>
+              <h1>Collections ledger</h1>
+              <p class="view-sub">FIFO payment applications, bounced-cheque reversals, and ₹500 bounce charges in strict command order.</p>
+            </div>
+            <div class="view-tools">
+              <select id="col-action-filter" class="ctl-select">
+                <option value="">All actions</option>
+                <option value="APPLY">Apply</option>
+                <option value="REVERSE">Reverse</option>
+                <option value="BOUNCE_CHARGE">Bounce charge</option>
+              </select>
+            </div>
+          </div>
+          <div class="count-line" id="col-count">0 entries</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-collections"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-statements">
+          <div class="view-head">
+            <div>
+              <h1>Statements &amp; dunning</h1>
+              <p class="view-sub">Open items at each <code>PRINT_STATEMENT</code> checkpoint with accrued simple interest and account-level dunning state.</p>
+            </div>
+            <div class="view-tools">
+              <select id="stmt-date-filter" class="ctl-select"><option value="">All dates</option></select>
+              <select id="stmt-level-filter" class="ctl-select">
+                <option value="">All levels</option>
+                <option value="NONE">Current</option>
+                <option value="REMINDER_1">Reminder 1</option>
+                <option value="REMINDER_2">Reminder 2</option>
+                <option value="CREDIT_HOLD">Credit hold</option>
+                <option value="LEGAL_NOTICE">Legal notice</option>
+              </select>
+              <select id="stmt-hold-filter" class="ctl-select">
+                <option value="">All holds</option>
+                <option value="true">On hold</option>
+                <option value="false">Clear</option>
+              </select>
+            </div>
+          </div>
+          <div class="count-line" id="stmt-count">0 open items</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-statements"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-retailers">
+          <div class="view-head">
+            <div>
+              <h1>Retailer accounts</h1>
+              <p class="view-sub">Current receivables, credit limits, 90-day post-legal-notice caps, active bounce holds, and advance balances.</p>
+            </div>
+            <div class="view-tools">
+              <select id="ret-class-filter" class="ctl-select">
+                <option value="">All classes</option>
+                <option value="A">Class A (+7d)</option>
+                <option value="B">Class B</option>
+                <option value="C">Class C (COD)</option>
+              </select>
+            </div>
+          </div>
+          <div class="count-line" id="ret-count">20 accounts</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-retailers"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-inventory">
+          <div class="view-head">
+            <div>
+              <h1>Stock ledger</h1>
+              <p class="view-sub">Per-SKU balance from opening stock, GRN receipts, dispatched sale/free units, and saleable returns.</p>
+            </div>
+            <div class="view-tools">
+              <select id="invt-brand-filter" class="ctl-select"><option value="">All brands</option></select>
+              <select id="invt-scheme-filter" class="ctl-select">
+                <option value="">All SKUs</option>
+                <option value="true">Qty scheme eligible</option>
+                <option value="false">Standard</option>
+              </select>
+            </div>
+          </div>
+          <div class="count-line" id="invt-count">60 SKUs</div>
+          <div class="table-frame">
+            <table class="grid-table sortable" id="tbl-inventory"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+          </div>
+        </section>
+
+        <section class="view" id="view-edgecases">
+          <div class="view-head">
+            <div>
+              <h1>Scenario verification matrix</h1>
+              <p class="view-sub">Live evaluation of EC-01 through EC-08 and extra traps against the active dataset and rule parameters.</p>
+            </div>
+            <span class="section-note" id="ec-full-meta">—</span>
+          </div>
+          <table class="sheet-table wrap-cells" id="tbl-edgecases">
+            <thead>
+              <tr>
+                <th style="width:76px">ID</th>
+                <th style="width:175px">Record</th>
+                <th style="width:280px">Scenario</th>
+                <th style="width:88px">Status</th>
+                <th>Observed evidence</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="view" id="view-audit">
+          <div class="view-head">
+            <div>
+              <h1>Exceptions &amp; audit log</h1>
+              <p class="view-sub">Returns, bounced cheques, goods receipts, interest calculations, and the full credit-check log across 100 orders.</p>
+            </div>
+          </div>
+
+          <div class="cols-equal">
+            <div class="section">
+              <div class="section-head"><h2>Accepted returns</h2><span class="section-note" id="aud-acc-cnt">0</span></div>
+              <table class="sheet-table" id="tbl-acc-ret"><thead></thead><tbody></tbody></table>
+            </div>
+            <div class="section">
+              <div class="section-head"><h2>Rejected returns</h2><span class="section-note" id="aud-rej-cnt">0</span></div>
+              <table class="sheet-table" id="tbl-rej-ret"><thead></thead><tbody></tbody></table>
+            </div>
+          </div>
+
+          <div class="cols-equal">
+            <div class="section">
+              <div class="section-head"><h2>Bounced cheques</h2><span class="section-note" id="aud-bnc-cnt">0</span></div>
+              <table class="sheet-table" id="tbl-bounces"><thead></thead><tbody></tbody></table>
+            </div>
+            <div class="section">
+              <div class="section-head"><h2>Goods receipts (GRN)</h2><span class="section-note" id="aud-grn-cnt">0</span></div>
+              <table class="sheet-table" id="tbl-grns"><thead></thead><tbody></tbody></table>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Interest accruals</h2><span class="section-note" id="aud-int-cnt">0</span></div>
+            <div class="table-frame short"><table class="grid-table" id="tbl-interest"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Order credit check trace</h2><span class="section-note" id="aud-cc-cnt">0</span></div>
+            <div class="table-frame"><table class="grid-table sortable" id="tbl-credit"><thead></thead><tbody></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-config">
+          <div class="view-head">
+            <div>
+              <h1>Rule configuration</h1>
+              <p class="view-sub">Mirrors <code>src/config.js</code>. Changes recalculate all views and downloadable CSVs in memory without altering source files until you export.</p>
+            </div>
+          </div>
+
+          <form id="config-form" class="rules-form">
+            <div class="rules-row">
+              <div class="rules-label">
+                <h3>Discounts &amp; settlement</h3>
+                <p>Class B (1%) and Class C (0%) are verified against EC-02 and EC-08.</p>
+              </div>
+              <div class="rules-fields">
+                <label>Class A discount (%)<input name="classA" type="number" step="0.1" min="0" /></label>
+                <label>Class B discount (%)<input name="classB" type="number" step="0.1" min="0" /></label>
+                <label>Class C discount (%)<input name="classC" type="number" step="0.1" min="0" /></label>
+                <label>Settlement window (days)<input name="earlySettlementDays" type="number" step="1" min="0" /></label>
+                <label>Settlement discount (%)<input name="earlySettlementPct" type="number" step="0.1" min="0" /></label>
+                <label>Combo discount GST (%)<input name="comboDiscountGstRate" type="number" step="1" min="0" /></label>
+              </div>
+            </div>
+
+            <div class="rules-row">
+              <div class="rules-label">
+                <h3>Interest, returns &amp; penalties</h3>
+                <p>Simple interest waives days 1–5; bounce fee is stored in exact paise.</p>
+              </div>
+              <div class="rules-fields">
+                <label>Annual interest rate (%)<input name="interestAnnualPct" type="number" step="0.1" min="0" /></label>
+                <label>Grace period (days)<input name="interestGraceDays" type="number" step="1" min="0" /></label>
+                <label>Day-count year basis<input name="interestYearDays" type="number" step="1" min="360" /></label>
+                <label>Return window (days)<input name="returnWindowDays" type="number" step="1" min="0" /></label>
+                <label>Bounce charge (paise)<input name="bounceChargePaise" type="number" step="100" min="0" /></label>
+                <label>50% limit duration (days)<input name="legalNoticeHalveDays" type="number" step="1" min="0" /></label>
+              </div>
+            </div>
+
+            <div class="rules-row">
+              <div class="rules-label">
+                <h3>Allocation &amp; credit checks</h3>
+                <p>Switches controlling scarce stock rounding, stacking, and overrides.</p>
+              </div>
+              <div class="rules-toggles">
+                <label><input name="partialAllocFullCasesOnly" type="checkbox" /> Round partial allocations down to full cases only</label>
+                <label><input name="allowStackingQtyAndValue" type="checkbox" /> Allow stacking quantity and value schemes on the same SKU</label>
+                <label><input name="creditLimitCheckUsesPendingReleased" type="checkbox" /> Count pending released orders in credit exposure</label>
+                <label><input name="managerApprovalOverridesCreditLimit" type="checkbox" /> Allow manager approval to override credit limit</label>
+              </div>
+            </div>
+
+            <div class="rules-actions">
+              <button class="btn-ink" type="submit">Apply &amp; recalculate</button>
+              <button class="btn-outline" type="button" id="cfg-reset-btn">Restore defaults</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="drawer-kicker">Record</div>
+        <h3 id="drawer-title">—</h3>
+      </div>
+      <button class="btn-outline" id="drawer-close" type="button">Close (Esc)</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="/app.js?v=erp5"></script>
+</body>
+</html>
