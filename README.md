@@ -9,7 +9,7 @@ Deterministic, zero-dependency Node.js (`>=20`) order-to-cash engine with exact 
 - **Decision Log:** [DECISION_LOG.md](DECISION_LOG.md)
 - **Test Suite:** [tests/engine.test.js](tests/engine.test.js) (`npm test` — 20/20 passing)
 - **Generated Sample Outputs:** [outputs/](outputs/) (5 evaluation CSVs)
-- **5-Minute Demo Video (open link):** *Pending link*
+- **5-Minute Demo Video (open link):** https://drive.google.com/file/d/14phjbfP0Ds779kES5mk_rYa0cCzdFLn_/view?usp=sharing
 
 ## Project Structure
 
