@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleApiRequest, sendJson } from '../src/app.js';
+import { handleApiRequest, sendJson } from '../src/http-handlers.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
 import { loadInputsFromDir, runEngine } from '../src/engine.js';
 

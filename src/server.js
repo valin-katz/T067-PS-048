@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleApiRequest, sendJson } from './app.js';
+import { handleApiRequest, sendJson } from './http-handlers.js';
 import { DEFAULT_CONFIG } from './config.js';
 import { loadInputsFromDir, runEngine } from './engine.js';
 
